@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>در حال بازگشت به آتلیه ک</title>
+  </head>
+  <body>
+    <script>
+      const pathParts = window.location.pathname.split('/').filter(Boolean)
+      const applicationRoutes = ['collection', 'cart', 'product']
+      const firstPart = pathParts[0] || ''
+      const base = firstPart && !applicationRoutes.includes(firstPart) ? `/${firstPart}/` : '/'
+      const route = window.location.pathname.startsWith(base)
+        ? window.location.pathname.slice(base.length)
+        : window.location.pathname.slice(1)
+      window.sessionStorage.setItem(
+        'atelier-k-route',
+        `${route}${window.location.search}${window.location.hash}`,
+      )
+      window.location.replace(base)
+    </script>
+  </body>
+</html>

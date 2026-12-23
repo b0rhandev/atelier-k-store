@@ -98,6 +98,8 @@ function cartReducer(state, action) {
       return { ...state, promoCode: PROMO_CODE }
     case 'CLEAR_PROMO':
       return { ...state, promoCode: '' }
+    case 'CLEAR_CART':
+      return { ...state, items: [], promoCode: '' }
     default:
       return state
   }
@@ -152,6 +154,7 @@ export function CartProvider({ children }) {
       toggleWishlist: (id) => dispatch({ type: 'TOGGLE_WISHLIST', id }),
       applyPromo,
       clearPromo: () => dispatch({ type: 'CLEAR_PROMO' }),
+      clearCart: () => dispatch({ type: 'CLEAR_CART' }),
     }
   }, [dispatch, items, store, subtotal])
 

@@ -8,7 +8,6 @@ export default function CartPage() {
   const { items, itemCount, subtotal, discount, promoCode, removeItem, updateQuantity, applyPromo, clearPromo } = useCart()
   const [promo, setPromo] = useState('')
   const [promoMessage, setPromoMessage] = useState('')
-  const [checkoutMessage, setCheckoutMessage] = useState('')
   const shipping = subtotal === 0 || subtotal >= 300 ? 0 : 18
   const tax = Math.round(Math.max(0, subtotal - discount) * 0.08 * 100) / 100
   const total = Math.round((subtotal - discount + shipping + tax) * 100) / 100
@@ -24,7 +23,7 @@ export default function CartPage() {
       </article>)}</section>
       <aside className="order-summary"><h2>خلاصهٔ سفارش</h2><div className="summary-row"><span>جمع جزء</span><span>{formatCurrency(subtotal)}</span></div>{discount > 0 && <div className="summary-row discount-row"><span>تخفیف ({promoCode}) <button onClick={clearPromo}>حذف</button></span><span>−{formatCurrency(discount)}</span></div>}<div className="summary-row"><span>هزینهٔ ارسال</span><span>{shipping === 0 ? 'رایگان' : formatCurrency(shipping)}</span></div><p className="shipping-note">{subtotal < 300 ? `برای ارسال رایگان ${formatCurrency(300 - subtotal)} دیگر خرید کنید.` : 'ارسال رایگان برای سفارش شما اعمال شد.'}</p><div className="summary-row"><span>مالیات تخمینی</span><span>{formatCurrency(tax)}</span></div>
         {!promoCode && <form className="promo-form" onSubmit={handlePromo}><label htmlFor="promo-code">کد تخفیف</label><div><input id="promo-code" value={promo} onChange={(event) => setPromo(event.target.value)} placeholder={PROMO_CODE} /><button type="submit">اعمال</button></div>{promoMessage && <p role="status">{promoMessage}</p>}</form>}
-        <div className="summary-total"><span>مبلغ کل</span><span>{formatCurrency(total)}</span></div><button className="button button-black checkout-button" onClick={() => setCheckoutMessage('پرداخت آنلاین به‌زودی فعال می‌شود؛ سبد خرید شما ذخیره است.')}>ادامه به پرداخت <span>←</span></button>{checkoutMessage && <p className="detail-message" role="status">{checkoutMessage}</p>}<p className="secure-note">مالیات نهایی هنگام پرداخت محاسبه می‌شود.</p>
+        <div className="summary-total"><span>مبلغ کل</span><span>{formatCurrency(total)}</span></div><Link className="button button-black checkout-button" to="/checkout">ادامه به پرداخت <span>←</span></Link><p className="secure-note">مالیات نهایی هنگام پرداخت محاسبه می‌شود.</p>
       </aside>
     </div>}
     <Link className="text-link back-to-shop" to="/collection">→ بازگشت به خرید</Link>

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { CartProvider } from './context/CartContext'
 import './index.css'
+import './enhancements.css'
 import App from './App.jsx'
 
 try {

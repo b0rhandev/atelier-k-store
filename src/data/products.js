@@ -7,7 +7,7 @@ export const products = [
     material: '۹۰٪ پشم دارای گواهی RWS و ۱۰٪ کشمیر، با آستر کاپروی بازیافتی. فقط خشکشویی.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [{ name: 'جو دوسر', hex: '#c9c0b2' }, { name: 'ذغالی', hex: '#494846' }, { name: 'مشکی', hex: '#222222' }],
-    image: image('photo-1539109136881-3be0616acf4b'), tag: 'پرفروش',
+    image: image('photo-1539109136881-3be0616acf4b'), tag: 'پرفروش', stock: 4,
   },
   {
     id: 'everyday-knit', name: 'بافت کشمیر روزمره', category: 'زنانه', price: 328,
@@ -23,7 +23,7 @@ export const products = [
     material: '۱۰۰٪ پشم ایتالیایی. فقط خشکشویی. اتوکشی با حرارت کم و پارچه محافظ.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [{ name: 'سنگی', hex: '#b7b0a5' }, { name: 'مشکی', hex: '#242424' }],
-    image: image('photo-1594633312681-425c7b97ccd1'), tag: '',
+    image: image('photo-1594633312681-425c7b97ccd1'), tag: '', stock: 3,
   },
   {
     id: 'silk-column-shirt', name: 'پیراهن ابریشمی کالم', category: 'زنانه', price: 298,

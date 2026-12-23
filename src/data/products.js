@@ -7,7 +7,7 @@ export const products = [
     material: '۹۰٪ پشم دارای گواهی RWS و ۱۰٪ کشمیر، با آستر کاپروی بازیافتی. فقط خشکشویی.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [{ name: 'جو دوسر', hex: '#c9c0b2' }, { name: 'ذغالی', hex: '#494846' }, { name: 'مشکی', hex: '#222222' }],
-    image: image('photo-1539109136881-3be0616acf4b'), tag: 'پرفروش', stock: 4,
+    image: image('photo-1529139574466-a303027c1d8b'), tag: 'پرفروش', stock: 4,
   },
   {
     id: 'everyday-knit', name: 'بافت کشمیر روزمره', category: 'زنانه', price: 328,

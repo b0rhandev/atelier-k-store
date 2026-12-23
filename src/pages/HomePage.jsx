@@ -9,7 +9,10 @@ export default function HomePage() {
     products[4],
     products[8],
   ]
-  const newArrivals = products.filter((product) => product.tag === 'تازه‌رسیده').slice(0, 3)
+  const newArrivals = [
+    ...products.filter((product) => product.tag === 'تازه‌رسیده'),
+    products[9],
+  ].slice(0, 4)
 
   return <main>
     <section className="home-hero"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=90" alt="نمایی از مجموعهٔ پاییز در استودیویی روشن" /><div className="hero-copy"><span>ATELIER K — مجموعهٔ شمارهٔ ۶</span><h1>سادگی،<br />با بیانی ماندگار.</h1><p>پاییز / زمستان ۱۴۰۵</p><Link className="button button-light" to="/collection">دیدن مجموعه <span>↖</span></Link></div><div className="hero-index">۰۱ — ۰۴</div></section>

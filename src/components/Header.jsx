@@ -24,7 +24,7 @@ export default function Header() {
       <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="ناوبری اصلی">
         <Link to="/collection" onClick={() => setMenuOpen(false)}>همهٔ محصولات</Link><Link to="/collection?category=زنانه" onClick={() => setMenuOpen(false)}>زنانه</Link><Link to="/collection?category=مردانه" onClick={() => setMenuOpen(false)}>مردانه</Link><Link to="/collection?category=اکسسوری" onClick={() => setMenuOpen(false)}>اکسسوری</Link>
       </nav>
-      <Link className="wordmark" to="/" aria-label="صفحهٔ اصلی آتلیه ک">ATELIER K<span>®</span></Link>
+      <Link className="wordmark" to="/" dir="ltr" aria-label="صفحهٔ اصلی آتلیه ک">ATELIER K<span>®</span></Link>
       <div className="header-actions">
         <button className="icon-button search-trigger" aria-label="جست‌وجو" onClick={() => setSearchOpen(!searchOpen)}><SearchIcon /></button>
         <Link className="icon-button account-link" to="/cart" aria-label="حساب کاربری"><UserIcon /></Link>

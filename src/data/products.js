@@ -23,7 +23,7 @@ export const products = [
     material: '۱۰۰٪ پشم ایتالیایی. فقط خشکشویی. اتوکشی با حرارت کم و پارچه محافظ.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [{ name: 'سنگی', hex: '#b7b0a5' }, { name: 'مشکی', hex: '#242424' }],
-    image: image('photo-1506629905607-d9f7b380d4c6'), tag: '',
+    image: image('photo-1594633312681-425c7b97ccd1'), tag: '',
   },
   {
     id: 'silk-column-shirt', name: 'پیراهن ابریشمی کالم', category: 'زنانه', price: 298,

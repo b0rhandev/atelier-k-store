@@ -14,10 +14,14 @@
       const route = window.location.pathname.startsWith(base)
         ? window.location.pathname.slice(base.length)
         : window.location.pathname.slice(1)
-      window.sessionStorage.setItem(
-        'atelier-k-route',
-        `${route}${window.location.search}${window.location.hash}`,
-      )
+      try {
+        window.sessionStorage.setItem(
+          'atelier-k-route',
+          `${route}${window.location.search}${window.location.hash}`,
+        )
+      } catch {
+        // Route restoration is optional when sessionStorage is unavailable.
+      }
       window.location.replace(base)
     </script>
   </body>

@@ -15,7 +15,7 @@ export default function ProductDetailPage() {
   const { addItem, wishlist, toggleWishlist } = useCart()
   const navigate = useNavigate()
   if (!product) return <main className="not-found"><h1>محصول پیدا نشد</h1><Link to="/collection">بازگشت به مجموعه ↖</Link></main>
-  const images = [product.image, product.image.replace('w=1000', 'w=1200')]
+  const images = [product.image]
   const addToBag = () => {
     if (!size) { setMessage('برای ادامه، لطفاً سایز را انتخاب کنید.'); return }
     addItem(product, product.colors[colorIndex].name, size)
@@ -24,7 +24,7 @@ export default function ProductDetailPage() {
   return <main className="product-detail page-shell">
     <div className="breadcrumb"><Link to="/">خانه</Link><span>/</span><Link to="/collection">مجموعه</Link><span>/</span><span>{product.name}</span></div>
     <div className="detail-layout">
-      <div className="detail-gallery"><div className="detail-main-image"><img src={images[activeImage]} alt={product.name} /></div><div className="detail-thumbnails">{images.map((src, index) => <button className={activeImage === index ? 'active' : ''} key={src + index} onClick={() => setActiveImage(index)} aria-label={`نمایش تصویر ${index + 1}`}><img src={src} alt="" /></button>)}</div></div>
+      <div className="detail-gallery"><div className="detail-main-image"><img src={images[activeImage]} alt={product.name} /></div>{images.length > 1 && <div className="detail-thumbnails">{images.map((src, index) => <button className={activeImage === index ? 'active' : ''} key={src + index} onClick={() => setActiveImage(index)} aria-label={`نمایش تصویر ${(index + 1).toLocaleString('fa-IR')}`}><img src={src} alt="" /></button>)}</div>}</div>
       <section className="detail-info"><span className="detail-category">{product.category} — ATELIER K</span><h1>{product.name}</h1><p className="detail-price">{formatCurrency(product.price)}</p><p className="detail-blurb">{product.description}</p>
         <div className="choice-block"><div className="choice-label"><span>رنگ</span><span>{product.colors[colorIndex].name}</span></div><div className="swatch-list detail-swatches">{product.colors.map((color, index) => <button key={color.name} className={`swatch large-swatch ${colorIndex === index ? 'selected' : ''}`} style={{ backgroundColor: color.hex }} onClick={() => setColorIndex(index)} aria-label={color.name} aria-pressed={colorIndex === index} />)}</div></div>
         <div className="choice-block"><div className="choice-label"><span>سایز</span><button className="size-guide" onClick={() => setMessage('برش لباس‌ها متناسب با سایز معمول و کمی آزاد است. برای راهنمایی بیشتر با ما تماس بگیرید.')}>راهنمای سایز</button></div><div className="size-options">{product.sizes.map((option) => <button className={size === option ? 'selected' : ''} key={option} onClick={() => { setSize(option); setMessage('') }}>{formatSize(option)}</button>)}</div></div>
